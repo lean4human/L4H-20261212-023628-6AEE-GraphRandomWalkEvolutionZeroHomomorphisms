@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023628-6AEE-GraphRandomWalkEvolutionZeroHomomorphisms",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be any finite connected simple undirected graph with at least two vertices. Suppose that the real algebras $\\mathcal A(G)$ and $\\mathcal A_{\\mathrm{RW}}(G)$ defined below are nonisomorphic. Prove that every algebra homomorphism $\\mathcal A(G)\\to\\mathcal A_{\\mathrm{RW}}(G)$ and every algebra homomorphism $\\mathcal A_{\\mathrm{RW}}(G)\\to\\mathcal A(G)$ is the zero map.",
+          "title": "Zero homomorphisms between nonisomorphic graph and random-walk evolution algebras",
+          "value": "This clause asks whether the absence of an isomorphism forces every multiplication-preserving real linear map between the two graph algebras to vanish, including for graphs with singular adjacency matrices."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 为任意至少有两个顶点的有限连通简单无向图。若下文定义的实代数 $\\mathcal A(G)$ 和 $\\mathcal A_{\\mathrm{RW}}(G)$ 不同构，证明每个代数同态 $\\mathcal A(G)\\to\\mathcal A_{\\mathrm{RW}}(G)$ 以及每个代数同态 $\\mathcal A_{\\mathrm{RW}}(G)\\to\\mathcal A(G)$ 都是零映射。",
+          "title": "不同构的图进化代数与随机游走进化代数之间的零同态猜想",
+          "value": "该子句考察两个图进化代数不同构时，所有保持乘法的实线性映射是否都为零，范围包括邻接矩阵奇异的图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paula Cadavid",
+          "Mary Luz Rodiño Montoya",
+          "Pablo M. Rodríguez"
+        ],
+        "locator": "Printed page ten, Conjecture One, final sentence on homomorphisms",
+        "path": "README.md",
+        "prior_credit": "Cadavid, Rodiño Montoya and Rodríguez posed this homomorphism clause and established its nonsingular case in their Theorem Two dot Three. Their fourth example in Section Two treats a singular tree. Kaygorodov, Martín González and Viruel later asked for the isomorphism classification in Question Twenty-Six, which Trureturing formalized.",
+        "revision": "8cd0eb03bdda20e495969869cbdbddaec45fdf5c",
+        "sha256": "3df5837f9bdd2b3f04ef209241c3cb3e6860eae0c4bf514f25de06b3eb57c01f"
+      },
+      "state": "preparing",
+      "target_digest": "cf0403b3261cdbc7cebae6e461739b8c1b2992a54b35b049bb1f3232b80868ee"
+    }
+  }
 }
