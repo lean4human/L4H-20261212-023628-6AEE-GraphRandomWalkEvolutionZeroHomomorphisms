@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be any finite connected simple undirected graph with at least two vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type*) [Fintype V] [DecidableEq V] [Nontrivial V]\n    (G : SimpleGraph V) [DecidableRel G.Adj], G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the real vector space with basis $(e_i)_{i\\in V}$, both products satisfy $e_i e_j=0$ for $i\\ne j$. Their squares are\n$$\ne_i^2=\\sum_{j\\in N(i)}e_j\\quad\\text{in }\\mathcal A(G),\n\\qquad\ne_i^2=\\frac{1}{d_i}\\sum_{j\\in N(i)}e_j\\quad\\text{in }\\mathcal A_{\\mathrm{RW}}(G).\n$$\nExtend both products bilinearly.",
+      "id": "graph-product",
+      "lean_fragment": "let graphMul : (V → ℝ) → (V → ℝ) → (V → ℝ) :=\n      fun x y j => Finset.univ.sum fun i => G.adjMatrix ℝ i j * (x i * y i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N(i)$ for the neighbors of vertex $i$ and $d_i=|N(i)|$ for its positive degree. On the real vector space with basis $(e_i)_{i\\in V}$, both products satisfy $e_i e_j=0$ for $i\\ne j$. Their squares are\n$$\ne_i^2=\\sum_{j\\in N(i)}e_j\\quad\\text{in }\\mathcal A(G),\n\\qquad\ne_i^2=\\frac{1}{d_i}\\sum_{j\\in N(i)}e_j\\quad\\text{in }\\mathcal A_{\\mathrm{RW}}(G).\n$$\nExtend both products bilinearly.",
+      "id": "walk-product",
+      "lean_fragment": "let walkMul : (V → ℝ) → (V → ℝ) → (V → ℝ) :=\n      fun x y j => Finset.univ.sum fun i =>\n        (G.adjMatrix ℝ i j / (G.degree i : ℝ)) * (x i * y i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that the real algebras $\\mathcal A(G)$ and $\\mathcal A_{\\mathrm{RW}}(G)$ defined below are nonisomorphic.",
+      "id": "nonisomorphism",
+      "lean_fragment": "let isomorphic : Prop :=\n      ∃ e : (V → ℝ) ≃ₗ[ℝ] (V → ℝ),\n        ∀ x y, e (graphMul x y) = walkMul (e x) (e y)\n    ¬ isomorphic →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every algebra homomorphism $\\mathcal A(G)\\to\\mathcal A_{\\mathrm{RW}}(G)$ and every algebra homomorphism $\\mathcal A_{\\mathrm{RW}}(G)\\to\\mathcal A(G)$ is the zero map.",
+      "id": "graph-to-walk",
+      "lean_fragment": "(∀ f : (V → ℝ) →ₗ[ℝ] (V → ℝ),\n        (∀ x y, f (graphMul x y) = walkMul (f x) (f y)) → f = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every algebra homomorphism $\\mathcal A(G)\\to\\mathcal A_{\\mathrm{RW}}(G)$ and every algebra homomorphism $\\mathcal A_{\\mathrm{RW}}(G)\\to\\mathcal A(G)$ is the zero map.",
+      "id": "walk-to-graph",
+      "lean_fragment": "(∀ f : (V → ℝ) →ₗ[ℝ] (V → ℝ),\n        (∀ x y, f (walkMul x y) = graphMul (f x) (f y)) → f = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8cd0eb03bdda20e495969869cbdbddaec45fdf5c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition covers all finite connected simple undirected graphs with at least two vertices. It asks whether every multiplication preserving real linear map vanishes in each direction when the algebras are nonisomorphic, including for graphs with singular adjacency matrices.",
+      "credit": "Paula Cadavid, Mary Luz Rodiño Montoya and Pablo M. Rodríguez posed this clause in Conjecture One and gave the nonsingular case and a singular tree example in the same paper. Kaygorodov, Martín González and Viruel restated the adjacent isomorphism classification, which Trureturing formalized.",
+      "motivation": "The same graph defines one evolution algebra by adjacency and another by symmetric random walk. The question asks how algebra homomorphisms behave when these two constructions give nonisomorphic real algebras.",
+      "statement": "Let $G=(V,E)$ be any finite connected simple undirected graph with at least two vertices. Suppose that the real algebras $\\mathcal A(G)$ and $\\mathcal A_{\\mathrm{RW}}(G)$ defined below are nonisomorphic. Prove that every algebra homomorphism $\\mathcal A(G)\\to\\mathcal A_{\\mathrm{RW}}(G)$ and every algebra homomorphism $\\mathcal A_{\\mathrm{RW}}(G)\\to\\mathcal A(G)$ is the zero map.",
+      "title": "Zero homomorphisms between nonisomorphic graph and random-walk evolution algebras"
+    },
+    "zh": {
+      "contribution": "冻结命题覆盖所有至少有两个顶点的有限连通简单无向图，包括邻接矩阵奇异的图。它问两个进化代数不同构时，每个方向上所有保持乘法的实线性映射是否都为零。",
+      "credit": "Paula Cadavid、Mary Luz Rodiño Montoya 和 Pablo M. Rodríguez 在猜想一提出此子句，并在同一论文中给出非奇异情形及一个奇异树特例。Kaygorodov、Martín González 和 Viruel 重述相邻的同构分类子句，Trureturing 将该分类形式化。",
+      "motivation": "同一张图分别通过邻接关系和对称随机游走定义两种进化代数。本题考察这两个实代数不同构时，连接它们的代数同态具有什么性质。",
+      "statement": "设 $G=(V,E)$ 为任意至少有两个顶点的有限连通简单无向图。若下文定义的实代数 $\\mathcal A(G)$ 和 $\\mathcal A_{\\mathrm{RW}}(G)$ 不同构，证明每个代数同态 $\\mathcal A(G)\\to\\mathcal A_{\\mathrm{RW}}(G)$ 以及每个代数同态 $\\mathcal A_{\\mathrm{RW}}(G)\\to\\mathcal A(G)$ 都是零映射。",
+      "title": "不同构的图进化代数与随机游走进化代数之间的零同态猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023628-6AEE-GraphRandomWalkEvolutionZeroHomomorphisms",
+  "review_scope": {
+    "boundary_cases": "The graph hypotheses exclude isolated singleton graphs and prevent division by zero. The implication permits the two products to be isomorphic for some graphs and covers every adjacency rank.",
+    "correspondence": {
+      "conclusion": "Each of the two universally quantified families of homomorphisms consists only of the zero map whenever the two algebras are nonisomorphic.",
+      "correspondence": "The real coordinate products sum the adjacency entries times the pointwise products, with division by the source degree for the walk product. The shared antecedent negates a multiplicative linear equivalence. Each direction has its own universal linear map and preservation hypothesis.",
+      "definitions": "The products of Definitions One dot Two and One dot Three are extended bilinearly from the vertex basis. Isomorphism means a multiplicative real linear bijection, and a homomorphism means a multiplication preserving real linear map.",
+      "hypotheses": "The paper assumes simple undirected connected graphs and real coefficients. The finite conjecture covers all adjacency ranks. A connected graph with at least two vertices has a positive degree at each vertex.",
+      "reviewer": "site-review-gYfdW4eMM0AG-3zkA3oumffH4kP88ewjOswePNYvNn4",
+      "scope": "The registered proposition is the final sentence of Conjecture One in the finite domain. The preceding isomorphism classification has its own registered problem. Remark Two dot Three raises a related extension to infinite graphs.",
+      "source_statement": "The final sentence of Conjecture One on printed page ten asserts that the only homomorphism between the two algebras is the zero map when they are nonisomorphic."
+    },
+    "dependencies": "The frozen statement uses Mathlib finite graph operations, adjacency matrices, real arithmetic and linear maps. The definitions and source argument refer directly to Cadavid, Rodiño Montoya and Rodríguez.",
+    "domains": "The vertex set is finite and has at least two elements. The graph structure is simple, undirected and connected. Both algebras have real coordinates indexed by all vertices.",
+    "nonvacuity": "The zero map always preserves these bilinear products. Example Two dot Four provides a six vertex connected simple tree with only the zero reverse homomorphism, so the nonisomorphism condition is realizable.",
+    "preparer": "site-publication-8cd0eb03bdda20e495969869cbdbddaec45fdf5c",
+    "reviewer": "site-review-gYfdW4eMM0AG-3zkA3oumffH4kP88ewjOswePNYvNn4",
+    "source_sha256": "3df5837f9bdd2b3f04ef209241c3cb3e6860eae0c4bf514f25de06b3eb57c01f",
+    "target_digest": "cf0403b3261cdbc7cebae6e461739b8c1b2992a54b35b049bb1f3232b80868ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paula Cadavid",
+      "Mary Luz Rodiño Montoya",
+      "Pablo M. Rodríguez"
+    ],
+    "locator": "Printed page ten, Conjecture One, final sentence on homomorphisms",
+    "path": "README.md",
+    "prior_credit": "Cadavid, Rodiño Montoya and Rodríguez posed this homomorphism clause and established its nonsingular case in their Theorem Two dot Three. Their fourth example in Section Two treats a singular tree. Kaygorodov, Martín González and Viruel later asked for the isomorphism classification in Question Twenty-Six, which Trureturing formalized.",
+    "revision": "8cd0eb03bdda20e495969869cbdbddaec45fdf5c",
+    "sha256": "3df5837f9bdd2b3f04ef209241c3cb3e6860eae0c4bf514f25de06b3eb57c01f"
+  },
+  "source_digest": "3df5837f9bdd2b3f04ef209241c3cb3e6860eae0c4bf514f25de06b3eb57c01f",
+  "sources": {
+    "README.md": {
+      "sha256": "3df5837f9bdd2b3f04ef209241c3cb3e6860eae0c4bf514f25de06b3eb57c01f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V] [Nontrivial V]\n    (G : SimpleGraph V) [DecidableRel G.Adj], G.Connected →\n    let graphMul : (V → ℝ) → (V → ℝ) → (V → ℝ) :=\n      fun x y j => Finset.univ.sum fun i => G.adjMatrix ℝ i j * (x i * y i)\n    let walkMul : (V → ℝ) → (V → ℝ) → (V → ℝ) :=\n      fun x y j => Finset.univ.sum fun i =>\n        (G.adjMatrix ℝ i j / (G.degree i : ℝ)) * (x i * y i)\n    let isomorphic : Prop :=\n      ∃ e : (V → ℝ) ≃ₗ[ℝ] (V → ℝ),\n        ∀ x y, e (graphMul x y) = walkMul (e x) (e y)\n    ¬ isomorphic →\n      (∀ f : (V → ℝ) →ₗ[ℝ] (V → ℝ),\n        (∀ x y, f (graphMul x y) = walkMul (f x) (f y)) → f = 0) ∧\n      (∀ f : (V → ℝ) →ₗ[ℝ] (V → ℝ),\n        (∀ x y, f (walkMul x y) = graphMul (f x) (f y)) → f = 0)\n",
+    "state": "preparing",
+    "target_digest": "cf0403b3261cdbc7cebae6e461739b8c1b2992a54b35b049bb1f3232b80868ee"
+  },
+  "target_id": "proposition"
+}

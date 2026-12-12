@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A connected simple graph on two vertices is permitted. Disconnected graphs and isolated singleton graphs are outside the stated paper conventions.",
+      "clause": "graph-domain",
+      "conclusion": "Every graph satisfying these hypotheses is subject to the conditional vanishing assertion in both directions.",
+      "definitions": "Fintype gives the finite vertex set and SimpleGraph supplies symmetric irreflexive adjacency. This models an undirected graph without loops or multiple edges.",
+      "dependencies": "The graph structures and the finite decidability instances come from Mathlib and permit enumeration of adjacency and degree.",
+      "hypotheses": "Nontrivial ensures two distinct vertices. In the paper the nonempty graph convention and positive length connectivity also force a neighbor at every vertex.",
+      "nonvacuity": "The six vertex tree in Example Two dot Four lies in this domain and gives a case with no isomorphism.",
+      "quantifiers": "Lean ranges over each finite vertex type and every simple graph on it, and assumes connectivity for the assertion on that graph.",
+      "scope_and_credit": "Section One dot One of Cadavid, Rodiño Montoya and Rodríguez gives the graph conventions used in their finite Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonedge contributes a zero coefficient. A basis vector at a vertex of degree one squares to the basis vector of its unique neighbor.",
+      "clause": "graph-product",
+      "conclusion": "On coordinate basis vectors, the square is the sum of adjacent basis vectors and mixed products vanish. The same formula extends the product bilinearly.",
+      "definitions": "The graph product uses the adjacency entry from the input vertex to the output vertex as the coefficient of the pointwise product of the two inputs.",
+      "dependencies": "The construction uses the real adjacency matrix, finite sums and real multiplication. It imposes no condition on the rank of the adjacency matrix.",
+      "hypotheses": "The graph is finite and simple, so its adjacency coefficients are zero or one and each coordinate sum is finite.",
+      "nonvacuity": "A single edge on two vertices has nonzero basis squares, so the graph product represents the intended adjacency multiplication.",
+      "quantifiers": "For every graph in the domain the product takes arbitrary real coordinate vectors and computes every output coordinate.",
+      "scope_and_credit": "Definition One dot Two specifies the unnormalized multiplication and the paper states explicitly in its opening conventions that the algebras are real.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one the sole neighbor has coefficient one. Edges that are absent contribute zero and isolated vertices are excluded by the graph hypotheses.",
+      "clause": "walk-product",
+      "conclusion": "A basis square is its neighbor sum scaled by the reciprocal of its own degree. Distinct coordinate basis vectors have product zero.",
+      "definitions": "Each adjacency entry is divided by the degree of its source vertex. This is the transition weight for a symmetric random walk out of that vertex.",
+      "dependencies": "The expression uses the Mathlib degree and adjacency entries cast to the reals. It needs the finite sums and positive degrees already accounted for.",
+      "hypotheses": "Connectivity together with at least two vertices ensures a strictly positive degree at each vertex, as required by the paper’s walk normalization.",
+      "nonvacuity": "Every vertex of the six vertex tree has a positive degree, and its two central vertices have the nontrivial normalization factor one third.",
+      "quantifiers": "For each graph and each pair of real coordinate vectors, the walk product computes a sum indexed by the vertices for each output coordinate.",
+      "scope_and_credit": "Definition One dot Three gives exactly the degree normalized multiplication, with no nonsingularity assumption on the adjacency matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When an isomorphism exists, the conditional vanishing assertion imposes no conclusion on the two families of homomorphisms.",
+      "clause": "nonisomorphism",
+      "conclusion": "The antecedent applies to both conjuncts. The inverse of a multiplicative linear equivalence preserves multiplication, so the test is symmetric.",
+      "definitions": "A multiplicative linear equivalence is a bijective real algebra homomorphism, as in Definition Two dot One.",
+      "dependencies": "The antecedent uses the two local product definitions and real linear equivalence. The regularity classification is unnecessary to express it.",
+      "hypotheses": "The nonisomorphism assumption compares the two products defined for the very same graph and real coordinate space.",
+      "nonvacuity": "Example Two dot Four proves every reverse homomorphism on its six vertex tree is zero. An isomorphism would be a nonzero reverse homomorphism there.",
+      "quantifiers": "For each admissible graph the common antecedent negates existence of a real linear equivalence preserving multiplication on all pairs.",
+      "scope_and_credit": "The antecedent is in the final sentence of Conjecture One by Cadavid, Rodiño Montoya and Rodríguez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero map is admissible. Adjacency matrix singularity neither excludes the graph nor changes the condition on the map.",
+      "clause": "graph-to-walk",
+      "conclusion": "The first conjunct states that each such map from the graph algebra into the random walk algebra is the zero linear map.",
+      "definitions": "The source multiplication is graphMul and the target multiplication is walkMul. The equality of linear maps to zero means pointwise vanishing.",
+      "dependencies": "This conjunct uses only the stated graph data, bilinear products, multiplicativity and real linearity.",
+      "hypotheses": "The two algebras must be nonisomorphic and the selected map must preserve multiplication. No injectivity or natural basis condition is imposed.",
+      "nonvacuity": "The zero map preserves both products since each is bilinear. The six vertex example shows that the common nonisomorphism hypothesis can arise.",
+      "quantifiers": "For each admissible graph, every real linear map from graph algebra to walk algebra is considered. Preservation is tested on every pair of source elements.",
+      "scope_and_credit": "The last sentence of Conjecture One says between the algebras. Example Two dot One explicitly uses the graph to walk direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero map is included when the graph is singular and when it is nonsingular. The graph domain is the same as in the forward direction.",
+      "clause": "walk-to-graph",
+      "conclusion": "The second conjunct states that each such map from the random walk algebra into the graph algebra is the zero linear map.",
+      "definitions": "The source multiplication is walkMul and the target multiplication is graphMul. The equality of linear maps to zero means pointwise vanishing.",
+      "dependencies": "This conjunct uses the graph data, the two products and real linearity. It requires no auxiliary classification theorem.",
+      "hypotheses": "The same absence of an isomorphism applies, and preservation of the two products is the sole extra condition on the selected real linear map.",
+      "nonvacuity": "The authors exhibit the six vertex tree in Example Two dot Four, where this direction has only the zero map and the two algebras are nonisomorphic.",
+      "quantifiers": "For each admissible graph, every real linear map from walk algebra to graph algebra is considered. Preservation is tested on every pair of source elements.",
+      "scope_and_credit": "The last sentence of Conjecture One supplies the conclusion. Example Two dot Four and Proposition Two dot Seven explicitly use the walk to graph direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b10f408168fcccc3517e58fe8561930ad5bc067b8436ae056eb3987ed0a428c",
+  "repository": "lean4human/L4H-20261212-023628-6AEE-GraphRandomWalkEvolutionZeroHomomorphisms",
+  "reviewer_operation": "site-review-gYfdW4eMM0AG-3zkA3oumffH4kP88ewjOswePNYvNn4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete selected question is the final sentence of Conjecture One on printed page ten. The finite graph quantifier is inherited from the opening of the conjecture and the conventions in Section One dot One. The real coefficient convention, the two products, and the meanings of homomorphism and isomorphism come from the opening sections and Remark Two dot One. The frozen target asserts the vanishing of every multiplicative real linear map in both directions under the common nonisomorphism premise. Examples Two dot One and Two dot Four attest the two directions used in the paper. This final sentence is a complete independent clause, and the earlier isomorphism classification corresponds to the registered Question Twenty Six.",
+  "source_digest": "3df5837f9bdd2b3f04ef209241c3cb3e6860eae0c4bf514f25de06b3eb57c01f",
+  "target_id": "proposition"
+}
