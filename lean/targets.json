@@ -24,6 +24,30 @@
           "value": "该子句考察两个图进化代数不同构时，所有保持乘法的实线性映射是否都为零，范围包括邻接矩阵奇异的图。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph hypotheses exclude isolated singleton graphs and prevent division by zero. The implication permits the two products to be isomorphic for some graphs and covers every adjacency rank.",
+        "correspondence": {
+          "conclusion": "Each of the two universally quantified families of homomorphisms consists only of the zero map whenever the two algebras are nonisomorphic.",
+          "correspondence": "The real coordinate products sum the adjacency entries times the pointwise products, with division by the source degree for the walk product. The shared antecedent negates a multiplicative linear equivalence. Each direction has its own universal linear map and preservation hypothesis.",
+          "definitions": "The products of Definitions One dot Two and One dot Three are extended bilinearly from the vertex basis. Isomorphism means a multiplicative real linear bijection, and a homomorphism means a multiplication preserving real linear map.",
+          "hypotheses": "The paper assumes simple undirected connected graphs and real coefficients. The finite conjecture covers all adjacency ranks. A connected graph with at least two vertices has a positive degree at each vertex.",
+          "reviewer": "site-review-gYfdW4eMM0AG-3zkA3oumffH4kP88ewjOswePNYvNn4",
+          "scope": "The registered proposition is the final sentence of Conjecture One in the finite domain. The preceding isomorphism classification has its own registered problem. Remark Two dot Three raises a related extension to infinite graphs.",
+          "source_statement": "The final sentence of Conjecture One on printed page ten asserts that the only homomorphism between the two algebras is the zero map when they are nonisomorphic."
+        },
+        "dependencies": "The frozen statement uses Mathlib finite graph operations, adjacency matrices, real arithmetic and linear maps. The definitions and source argument refer directly to Cadavid, Rodiño Montoya and Rodríguez.",
+        "domains": "The vertex set is finite and has at least two elements. The graph structure is simple, undirected and connected. Both algebras have real coordinates indexed by all vertices.",
+        "evidence": {
+          "audit_sha256": "5e4cb27778355c55dd169ecfb5c902fcec871e6b31d32c5779501ce9d72934e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b10f408168fcccc3517e58fe8561930ad5bc067b8436ae056eb3987ed0a428c"
+        },
+        "nonvacuity": "The zero map always preserves these bilinear products. Example Two dot Four provides a six vertex connected simple tree with only the zero reverse homomorphism, so the nonisomorphism condition is realizable.",
+        "preparer": "site-publication-8cd0eb03bdda20e495969869cbdbddaec45fdf5c",
+        "reviewer": "site-review-gYfdW4eMM0AG-3zkA3oumffH4kP88ewjOswePNYvNn4",
+        "source_sha256": "3df5837f9bdd2b3f04ef209241c3cb3e6860eae0c4bf514f25de06b3eb57c01f",
+        "target_digest": "cf0403b3261cdbc7cebae6e461739b8c1b2992a54b35b049bb1f3232b80868ee"
+      },
       "source": {
         "authors": [
           "Paula Cadavid",
@@ -36,7 +60,7 @@
         "revision": "8cd0eb03bdda20e495969869cbdbddaec45fdf5c",
         "sha256": "3df5837f9bdd2b3f04ef209241c3cb3e6860eae0c4bf514f25de06b3eb57c01f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf0403b3261cdbc7cebae6e461739b8c1b2992a54b35b049bb1f3232b80868ee"
     }
   }
